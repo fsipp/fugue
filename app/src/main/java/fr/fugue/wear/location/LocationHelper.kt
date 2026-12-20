@@ -21,12 +21,32 @@ class LocationHelper(private val context: Context) {
 
     private val fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
 
-    fun hasLocationPermission(): Boolean {
+    fun hasFineLocationPermission(): Boolean {
         return ContextCompat.checkSelfPermission(
             context,
             Manifest.permission.ACCESS_FINE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
     }
+
+    fun hasLocationPermission(): Boolean {
+        // Android 12+ lets the user grant approximate location only
+        // (ACCESS_COARSE_LOCATION). Accept either one: checking FINE alone
+        // made the app re-ask at every startup and show the permission
+        // banner forever even after the user had granted access.
+        return hasFineLocationPermission() || ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    /**
+     * High accuracy requires FINE; with approximate-only permission the
+     * fused provider must be asked for a balanced priority instead, else it
+     * delivers no position at all.
+     */
+    private fun locationPriority(): Int =
+        if (hasFineLocationPermission()) Priority.PRIORITY_HIGH_ACCURACY
+        else Priority.PRIORITY_BALANCED_POWER_ACCURACY
 
     /**
      * Returns the last known location immediately, without waiting for a
@@ -61,7 +81,7 @@ class LocationHelper(private val context: Context) {
 
         try {
             fusedLocationClient.getCurrentLocation(
-                Priority.PRIORITY_HIGH_ACCURACY,
+                locationPriority(),
                 cancellationToken.token
             ).addOnSuccessListener { location ->
                 continuation.resume(location)
@@ -83,7 +103,7 @@ class LocationHelper(private val context: Context) {
         }
 
         val request = com.google.android.gms.location.LocationRequest.Builder(
-            Priority.PRIORITY_HIGH_ACCURACY,
+            locationPriority(),
             intervalMs
         ).build()
 
