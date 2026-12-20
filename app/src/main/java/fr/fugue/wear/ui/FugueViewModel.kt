@@ -79,8 +79,9 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         viewModelScope.launch {
-            // A local fugue.properties file takes priority over everything else.
-            val fileConfig = FileConfig.load(getApplication())
+            // Local config takes priority over everything else:
+            // build-time embedded config first, then a file on the watch.
+            val fileConfig = FileConfig.fromBuildConfig() ?: FileConfig.load(getApplication())
             if (fileConfig != null) {
                 loginWithFileConfig(fileConfig)
                 return@launch
@@ -108,7 +109,7 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
         _screen.value = AppScreen.Loading
         try {
             repository.authenticate(config.email, config.password)
-            _uiState.update { it.copy(configSource = FileConfig.FILE_NAME) }
+            _uiState.update { it.copy(configSource = config.sourceLabel) }
             if (config.trackerId != null) {
                 val name = config.petName ?: "Pet"
                 authManager.saveSelectedPet(

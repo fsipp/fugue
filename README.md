@@ -56,11 +56,10 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 The Android SDK must provide platform `android-36` and build-tools `36.0.0`.
 
-## Local configuration file (testing)
+## Local configuration (testing)
 
-Instead of typing your Tractive credentials on the watch, you can drop a
-`fugue.properties` file on the device. **If the file exists, it is used at
-startup, ahead of the on-screen login and stored credentials.**
+Instead of typing your Tractive credentials on the watch, you can supply them
+through a `fugue.properties` file at the repo root (git-ignored):
 
 ```properties
 email=you@example.com
@@ -70,28 +69,37 @@ password=your-tractive-password
 #pet_name=Rex
 ```
 
-Push it with the provided script (debug builds only, uses `adb run-as` so it
-works on every Android version), then relaunch the app:
+Two ways to use it, in priority order:
 
-```bash
-cp fugue.properties.example fugue.properties   # then edit in your credentials
-./scripts/push-config.sh                       # pushes and force-stops the app
-```
+1. **At build time (recommended)** — if `fugue.properties` exists when Gradle
+   builds the APK, its values are embedded into `BuildConfig`. Just rebuild
+   and reinstall:
+   ```bash
+   cp fugue.properties.example fugue.properties   # then edit in your credentials
+   ./gradlew assembleDebug
+   adb install -r app/build/outputs/apk/debug/app-debug.apk
+   ```
+2. **On the watch at runtime** — push the file to the device with the provided
+   script (debug builds only, uses `adb run-as`), then relaunch the app:
+   ```bash
+   ./scripts/push-config.sh
+   ```
 
-When the compass is fed from the file, a discreet `via fugue.properties`
-caption appears under the animal's name. The paths searched are logged in
-Logcat under the `FugueFileConfig` tag.
+Priority at startup: **build-time config > file on the watch > stored
+credentials > on-screen login**. When the compass is fed from local config, a
+discreet caption under the animal's name shows the source (`via build config`
+or `via fugue.properties`). Lookup details are logged in Logcat under the
+`FugueFileConfig` tag.
 
-To go back to manual login:
-
-```bash
-adb shell run-as fr.fugue.wear rm files/fugue.properties
-```
-
-Note: signing in from the file also stores the credentials in the app's
+To go back to manual login: rebuild without the file (or delete it) and, for
+the runtime variant, `adb shell run-as fr.fugue.wear rm files/fugue.properties`.
+Signing in from local config also stores the credentials in the app's
 DataStore, so use **Sign out** (or clear the app's data) to fully remove them.
-The file holds your password in clear text inside the app's private storage:
-do not commit it (`fugue.properties` is git-ignored) and prefer a test account.
+
+Security: the file holds your password in clear text — embedded in the APK
+(extractable by decompiling) for the build-time variant, or in the app's
+private storage for the runtime one. Never commit it (`fugue.properties` is
+git-ignored), do not distribute an APK built with it, and prefer a test account.
 
 ## Project structure
 

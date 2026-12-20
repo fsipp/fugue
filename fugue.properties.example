@@ -1,8 +1,10 @@
 # Fugue local configuration (testing only).
 #
-# 1. Copy this file to fugue.properties and fill in your details.
-# 2. Push it to the watch:  ./scripts/push-config.sh
-# 3. Relaunch Fugue: it signs in from the file (shown as "via fugue.properties").
+# Copy this file to fugue.properties and fill in your details, then either:
+#   1. Build-time: rebuild the APK and reinstall it — the values are embedded
+#      into the app (shown as "via build config" on the compass).
+#   2. On the watch: ./scripts/push-config.sh, then relaunch Fugue
+#      (shown as "via fugue.properties").
 #
 # fugue.properties is git-ignored: never commit real credentials.
 

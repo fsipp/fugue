@@ -5,6 +5,35 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
+// Optional local config: if fugue.properties exists at the repo root, its
+// values are embedded into BuildConfig at build time. The file is git-ignored.
+// Parsed line by line (same rules as the on-device reader in FileConfig.kt):
+// key=value, '#' comments, no backslash escaping.
+val localConfig: Map<String, String> = run {
+    val file = rootDir.resolve("fugue.properties")
+    val result = mutableMapOf<String, String>()
+    if (file.exists()) {
+        file.readLines(Charsets.UTF_8).forEach { line ->
+            val trimmed = line.trim()
+            if (trimmed.isEmpty() || trimmed.startsWith("#") || trimmed.startsWith("//")) {
+                return@forEach
+            }
+            val idx = trimmed.indexOf('=')
+            if (idx > 0) {
+                result[trimmed.substring(0, idx).trim()] = trimmed.substring(idx + 1).trim()
+            }
+        }
+        println("Fugue: embedding local config from ${file.absolutePath}")
+    }
+    result
+}
+
+fun localConfigField(key: String): String {
+    val value = localConfig[key] ?: ""
+    val escaped = value.replace("\\", "\\\\").replace("\"", "\\\"")
+    return "\"$escaped\""
+}
+
 android {
     namespace = "fr.fugue.wear"
     compileSdk = 36
@@ -16,6 +45,13 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
+
+        // Embedded local config (empty strings when fugue.properties is absent)
+        buildConfigField("String", "TRACTIVE_EMAIL", localConfigField("email"))
+        buildConfigField("String", "TRACTIVE_PASSWORD", localConfigField("password"))
+        buildConfigField("String", "TRACTIVE_TRACKER_ID", localConfigField("tracker_id"))
+        buildConfigField("String", "TRACTIVE_PET_NAME", localConfigField("pet_name"))
+        buildConfigField("String", "TRACTIVE_PET_ID", localConfigField("pet_id"))
     }
 
     buildTypes {
@@ -42,6 +78,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
