@@ -22,7 +22,7 @@ fun FugueApp(viewModel: FugueViewModel) {
         val isLoggingIn by viewModel.isLoggingIn.collectAsState()
 
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            when (screen) {
+            when (val s = screen) {
                 is AppScreen.Loading -> {
                     CircularProgressIndicator()
                 }
@@ -46,6 +46,12 @@ fun FugueApp(viewModel: FugueViewModel) {
                         onToggleLive = viewModel::toggleLiveTracking,
                         onRefresh = viewModel::refreshPetPosition,
                         onBack = viewModel::backToPetSelection
+                    )
+                }
+                is AppScreen.ConfigError -> {
+                    ConfigErrorScreen(
+                        message = s.message,
+                        onRetry = viewModel::retryLocalConfig
                     )
                 }
             }

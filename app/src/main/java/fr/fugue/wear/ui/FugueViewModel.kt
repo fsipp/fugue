@@ -27,6 +27,13 @@ sealed interface AppScreen {
     data object Login : AppScreen
     data object PetSelection : AppScreen
     data object Compass : AppScreen
+
+    /**
+     * Shown instead of the login form when local config (build-time or file)
+     * is present but sign-in/loading failed: credentials are never requested
+     * on screen in that case, the user only gets a retry action.
+     */
+    data class ConfigError(val message: String) : AppScreen
 }
 
 data class CompassUiState(
@@ -73,6 +80,7 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
     private var refreshJob: Job? = null
     private var headingJob: Job? = null
     private var locationJob: Job? = null
+    private var localConfig: FileConfig? = null
 
     val hasCompassSensor: Boolean get() = compassSensor.isAvailable
     val hasLocationPermission: Boolean get() = locationHelper.hasLocationPermission()
@@ -102,31 +110,57 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /**
-     * Signs in with credentials from a local fugue.properties file.
-     * If the file also names a tracker, go straight to the compass.
+     * Signs in with credentials from local config (build-time or file).
+     * Go straight to the compass when the tracker is known, either from the
+     * config itself or from the pet selected on a previous run, so nothing is
+     * requested on screen at startup. On failure, show a retry screen instead
+     * of the login form: local credentials are never requested on screen.
      */
     private suspend fun loginWithFileConfig(config: FileConfig) {
+        localConfig = config
         _screen.value = AppScreen.Loading
         try {
             repository.authenticate(config.email, config.password)
             _uiState.update { it.copy(configSource = config.sourceLabel) }
-            if (config.trackerId != null) {
-                val name = config.petName ?: "Pet"
-                authManager.saveSelectedPet(
-                    petId = config.petId ?: "",
-                    trackerId = config.trackerId,
-                    name = name
-                )
-                selectedTrackerId = config.trackerId
-                _uiState.update { it.copy(petName = name) }
-                _screen.value = AppScreen.Compass
-                startCompassUpdates()
-            } else {
-                loadPets()
+            val savedPet = authManager.getSelectedPet()
+            when {
+                config.trackerId != null ->
+                    startCompassWith(config.trackerId, config.petName ?: "Pet", config.petId ?: "")
+                savedPet != null ->
+                    startCompassWith(savedPet.trackerId, savedPet.name, savedPet.petId)
+                else -> loadPets()
             }
         } catch (e: Exception) {
+            _screen.value = AppScreen.ConfigError(
+                "Sign-in with ${config.sourceLabel} failed: ${e.message ?: "unknown error"}"
+            )
+        }
+    }
+
+    /** Re-attempt sign-in with the same local config, without any prompt. */
+    fun retryLocalConfig() {
+        val config = localConfig ?: return
+        viewModelScope.launch { loginWithFileConfig(config) }
+    }
+
+    private suspend fun startCompassWith(trackerId: String, name: String, petId: String) {
+        authManager.saveSelectedPet(petId, trackerId, name)
+        selectedTrackerId = trackerId
+        _uiState.update { it.copy(petName = name, error = null) }
+        _screen.value = AppScreen.Compass
+        startCompassUpdates()
+    }
+
+    /**
+     * Failure while local config is present: never fall back to the login
+     * form, show a retry screen instead.
+     */
+    private fun showErrorOrLogin(message: String) {
+        if (localConfig != null) {
+            _screen.value = AppScreen.ConfigError(message)
+        } else {
             _screen.value = AppScreen.Login
-            _loginError.value = "Config file login failed: ${e.message ?: "check fugue.properties"}"
+            _loginError.value = message
         }
     }
 
@@ -152,14 +186,13 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
         try {
             val petList = repository.getPets()
             _pets.value = petList
-            _screen.value = if (petList.isEmpty()) {
-                AppScreen.Login.also { _loginError.value = "No pets with trackers found" }
+            if (petList.isEmpty()) {
+                showErrorOrLogin("No pets with trackers found on this account")
             } else {
-                AppScreen.PetSelection
+                _screen.value = AppScreen.PetSelection
             }
         } catch (e: Exception) {
-            _screen.value = AppScreen.Login
-            _loginError.value = "Failed to load pets: ${e.message}"
+            showErrorOrLogin("Failed to load pets: ${e.message}")
         }
     }
 
