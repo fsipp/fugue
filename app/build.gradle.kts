@@ -119,4 +119,7 @@ dependencies {
 
     // DataStore for credentials
     implementation("androidx.datastore:datastore-preferences:1.1.2")
+
+    // Unit tests
+    testImplementation("junit:junit:4.13.2")
 }

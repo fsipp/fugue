@@ -121,19 +121,20 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
         _screen.value = AppScreen.Loading
         try {
             repository.authenticate(config.email, config.password)
-            _uiState.update { it.copy(configSource = config.sourceLabel) }
-            val savedPet = authManager.getSelectedPet()
-            when {
-                config.trackerId != null ->
-                    startCompassWith(config.trackerId, config.petName ?: "Pet", config.petId ?: "")
-                savedPet != null ->
-                    startCompassWith(savedPet.trackerId, savedPet.name, savedPet.petId)
-                else -> loadPets()
-            }
         } catch (e: Exception) {
             _screen.value = AppScreen.ConfigError(
                 "Sign-in with ${config.sourceLabel} failed: ${e.message ?: "unknown error"}"
             )
+            return
+        }
+        _uiState.update { it.copy(configSource = config.sourceLabel) }
+        val savedPet = authManager.getSelectedPet()
+        when {
+            config.trackerId != null ->
+                startCompassWith(config.trackerId, config.petName ?: "Pet", config.petId ?: "")
+            savedPet != null ->
+                startCompassWith(savedPet.trackerId, savedPet.name, savedPet.petId)
+            else -> loadPets()
         }
     }
 

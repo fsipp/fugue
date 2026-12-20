@@ -5,6 +5,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.HttpException
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
@@ -13,6 +14,19 @@ import java.util.concurrent.TimeUnit
  * Repository handling all Tractive API interactions.
  * Mirrors the endpoints used by zhulik/aiotractive.
  */
+/**
+ * Json configuration shared by the repository and its tests.
+ * encodeDefaults is required: without it, fields equal to their default
+ * value (like grant_type="tractive") are omitted from request JSON, and the
+ * Tractive API answers HTTP 400 "error in the request (grant_type)".
+ */
+internal val tractiveJson = Json {
+    ignoreUnknownKeys = true
+    coerceInputValues = true
+    isLenient = true
+    encodeDefaults = true
+}
+
 class TractiveRepository(private val authManager: AuthManager) {
 
     companion object {
@@ -20,11 +34,7 @@ class TractiveRepository(private val authManager: AuthManager) {
         private const val CLIENT_ID = "625e533dc3c3b41c28a669f0"
     }
 
-    private val json = Json {
-        ignoreUnknownKeys = true
-        coerceInputValues = true
-        isLenient = true
-    }
+    private val json = tractiveJson
 
     private val okHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
@@ -45,14 +55,34 @@ class TractiveRepository(private val authManager: AuthManager) {
     private var cachedToken: AuthManager.Token? = null
 
     /**
+     * Runs an API call, converting HttpException into an exception whose
+     * message names the endpoint and includes the API's error body (which
+     * explains the failure). Never includes request credentials.
+     */
+    private suspend fun <T> apiCall(block: suspend () -> T): T = try {
+        block()
+    } catch (e: HttpException) {
+        val path = e.response()?.raw()?.request?.url?.encodedPath ?: ""
+        val body = try {
+            e.response()?.errorBody()?.string()?.take(300)
+        } catch (ex: Exception) {
+            null
+        }
+        val detail = if (!body.isNullOrBlank()) ": $body" else ""
+        throw IllegalStateException("HTTP ${e.code()} $path$detail", e)
+    }
+
+    /**
      * Authenticates with email/password and caches the token.
      * Returns the token on success, throws on failure.
      */
     suspend fun authenticate(email: String, password: String): AuthManager.Token {
-        val response = api.authenticate(
-            clientId = CLIENT_ID,
-            request = AuthRequest(platformEmail = email, platformToken = password)
-        )
+        val response = apiCall {
+            api.authenticate(
+                clientId = CLIENT_ID,
+                request = AuthRequest(platformEmail = email, platformToken = password)
+            )
+        }
         val token = AuthManager.Token(
             userId = response.userId,
             accessToken = response.accessToken,
@@ -93,12 +123,14 @@ class TractiveRepository(private val authManager: AuthManager) {
      */
     suspend fun getPets(): List<Pet> {
         val token = getValidToken()
-        val stubs = api.getTrackableObjects(
-            userId = token.userId,
-            clientId = CLIENT_ID,
-            userIdHeader = token.userId,
-            authHeader = "Bearer ${token.accessToken}"
-        )
+        val stubs = apiCall {
+            api.getTrackableObjects(
+                userId = token.userId,
+                clientId = CLIENT_ID,
+                userIdHeader = token.userId,
+                authHeader = "Bearer ${token.accessToken}"
+            )
+        }
         val pets = mutableListOf<Pet>()
         for (stub in stubs) {
             try {
@@ -151,13 +183,15 @@ class TractiveRepository(private val authManager: AuthManager) {
      */
     suspend fun setLiveTracking(trackerId: String, enabled: Boolean): Boolean {
         val token = getValidToken()
-        val result = api.setLiveTracking(
-            id = trackerId,
-            action = if (enabled) "on" else "off",
-            clientId = CLIENT_ID,
-            userId = token.userId,
-            authHeader = "Bearer ${token.accessToken}"
-        )
+        val result = apiCall {
+            api.setLiveTracking(
+                id = trackerId,
+                action = if (enabled) "on" else "off",
+                clientId = CLIENT_ID,
+                userId = token.userId,
+                authHeader = "Bearer ${token.accessToken}"
+            )
+        }
         return result.pending || result.result == "ok"
     }
 }
