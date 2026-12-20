@@ -1,0 +1,340 @@
+package fr.fugue.wear.ui
+
+import android.app.Application
+import android.location.Location
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import fr.fugue.wear.data.AuthManager
+import fr.fugue.wear.data.TractiveRepository
+import fr.fugue.wear.data.models.Pet
+import fr.fugue.wear.data.models.TrackerState
+import fr.fugue.wear.location.LocationHelper
+import fr.fugue.wear.location.bearingDegrees
+import fr.fugue.wear.location.distanceMeters
+import fr.fugue.wear.sensors.CompassSensorManager
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+
+sealed interface AppScreen {
+    data object Loading : AppScreen
+    data object Login : AppScreen
+    data object PetSelection : AppScreen
+    data object Compass : AppScreen
+}
+
+data class CompassUiState(
+    val petName: String = "",
+    val heading: Float = 0f,          // Device heading in degrees (0 = North)
+    val bearingToPet: Float? = null,  // Bearing from watch to pet in degrees
+    val distanceMeters: Float? = null,
+    val petLatitude: Double? = null,
+    val petLongitude: Double? = null,
+    val myLatitude: Double? = null,
+    val myLongitude: Double? = null,
+    val batteryLevel: Int? = null,
+    val accuracy: Double? = null,
+    val liveTracking: Boolean = false,
+    val isRefreshing: Boolean = false,
+    val lastUpdate: Long = 0L,
+    val error: String? = null
+)
+
+class FugueViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val authManager = AuthManager(application)
+    private val repository = TractiveRepository(authManager)
+    private val compassSensor = CompassSensorManager(application)
+    private val locationHelper = LocationHelper(application)
+
+    private val _screen = MutableStateFlow<AppScreen>(AppScreen.Loading)
+    val screen: StateFlow<AppScreen> = _screen.asStateFlow()
+
+    private val _pets = MutableStateFlow<List<Pet>>(emptyList())
+    val pets: StateFlow<List<Pet>> = _pets.asStateFlow()
+
+    private val _uiState = MutableStateFlow(CompassUiState())
+    val uiState: StateFlow<CompassUiState> = _uiState.asStateFlow()
+
+    private val _loginError = MutableStateFlow<String?>(null)
+    val loginError: StateFlow<String?> = _loginError.asStateFlow()
+
+    private val _isLoggingIn = MutableStateFlow(false)
+    val isLoggingIn: StateFlow<Boolean> = _isLoggingIn.asStateFlow()
+
+    private var selectedTrackerId: String? = null
+    private var refreshJob: Job? = null
+    private var headingJob: Job? = null
+    private var locationJob: Job? = null
+
+    val hasCompassSensor: Boolean get() = compassSensor.isAvailable
+    val hasLocationPermission: Boolean get() = locationHelper.hasLocationPermission()
+
+    init {
+        viewModelScope.launch {
+            val creds = authManager.getCredentials()
+            val pet = authManager.getSelectedPet()
+            if (creds != null && pet != null) {
+                selectedTrackerId = pet.trackerId
+                _uiState.update { it.copy(petName = pet.name) }
+                _screen.value = AppScreen.Compass
+                startCompassUpdates()
+            } else if (creds != null) {
+                loadPets()
+            } else {
+                _screen.value = AppScreen.Login
+            }
+        }
+    }
+
+    // --- Login ---
+
+    fun login(email: String, password: String) {
+        viewModelScope.launch {
+            _isLoggingIn.value = true
+            _loginError.value = null
+            try {
+                repository.authenticate(email, password)
+                loadPets()
+            } catch (e: Exception) {
+                _loginError.value = "Auth failed: ${e.message ?: "check credentials"}"
+            } finally {
+                _isLoggingIn.value = false
+            }
+        }
+    }
+
+    private suspend fun loadPets() {
+        _screen.value = AppScreen.Loading
+        try {
+            val petList = repository.getPets()
+            _pets.value = petList
+            _screen.value = if (petList.isEmpty()) {
+                AppScreen.Login.also { _loginError.value = "No pets with trackers found" }
+            } else {
+                AppScreen.PetSelection
+            }
+        } catch (e: Exception) {
+            _screen.value = AppScreen.Login
+            _loginError.value = "Failed to load pets: ${e.message}"
+        }
+    }
+
+    // --- Pet selection ---
+
+    fun selectPet(pet: Pet) {
+        viewModelScope.launch {
+            authManager.saveSelectedPet(pet.petId, pet.trackerId, pet.name)
+            selectedTrackerId = pet.trackerId
+            _uiState.update {
+                it.copy(petName = pet.name, error = null)
+            }
+            _screen.value = AppScreen.Compass
+            startCompassUpdates()
+        }
+    }
+
+    fun backToPetSelection() {
+        stopCompassUpdates()
+        viewModelScope.launch { loadPets() }
+    }
+
+    fun logout() {
+        stopCompassUpdates()
+        viewModelScope.launch {
+            authManager.clearAll()
+            selectedTrackerId = null
+            _uiState.value = CompassUiState()
+            _screen.value = AppScreen.Login
+        }
+    }
+
+    // --- Compass / live tracking ---
+
+    private fun startCompassUpdates() {
+        // Device heading from rotation vector sensor
+        headingJob?.cancel()
+        headingJob = viewModelScope.launch {
+            compassSensor.heading.collect { heading ->
+                _uiState.update { it.copy(heading = heading) }
+            }
+        }
+
+        // Watch GPS location
+        locationJob?.cancel()
+        locationJob = viewModelScope.launch {
+            try {
+                locationHelper.locationUpdates(5000L).collect { location ->
+                    updateRelativePosition(location)
+                }
+            } catch (e: Exception) {
+                // Fall back to one-shot location
+                val loc = locationHelper.getCurrentLocation()
+                if (loc != null) updateRelativePosition(loc)
+            }
+        }
+
+        // Initial pet position fetch
+        refreshPetPosition()
+    }
+
+    private fun stopCompassUpdates() {
+        headingJob?.cancel()
+        locationJob?.cancel()
+        refreshJob?.cancel()
+        headingJob = null
+        locationJob = null
+        refreshJob = null
+    }
+
+    private fun updateRelativePosition(myLocation: Location) {
+        val state = _uiState.value
+        val petLat = state.petLatitude ?: return
+        val petLon = state.petLongitude ?: return
+
+        val distance = distanceMeters(
+            myLocation.latitude, myLocation.longitude,
+            petLat, petLon
+        )
+        val bearing = bearingDegrees(
+            myLocation.latitude, myLocation.longitude,
+            petLat, petLon
+        )
+
+        _uiState.update {
+            it.copy(
+                myLatitude = myLocation.latitude,
+                myLongitude = myLocation.longitude,
+                distanceMeters = distance,
+                bearingToPet = bearing
+            )
+        }
+    }
+
+    /**
+     * Fetches the pet's position once.
+     */
+    fun refreshPetPosition() {
+        val trackerId = selectedTrackerId ?: return
+        viewModelScope.launch {
+            _uiState.update { it.copy(isRefreshing = true, error = null) }
+            try {
+                val trackerState: TrackerState = repository.getTrackerState(trackerId)
+                _uiState.update { state ->
+                    val newState = state.copy(
+                        petLatitude = trackerState.latitude,
+                        petLongitude = trackerState.longitude,
+                        accuracy = trackerState.accuracy,
+                        batteryLevel = trackerState.batteryLevel,
+                        isRefreshing = false,
+                        lastUpdate = System.currentTimeMillis()
+                    )
+                    // Recompute distance/bearing if we have my location
+                    val myLat = state.myLatitude
+                    val myLon = state.myLongitude
+                    if (myLat != null && myLon != null &&
+                        trackerState.latitude != null && trackerState.longitude != null
+                    ) {
+                        newState.copy(
+                            distanceMeters = distanceMeters(
+                                myLat, myLon,
+                                trackerState.latitude, trackerState.longitude
+                            ),
+                            bearingToPet = bearingDegrees(
+                                myLat, myLon,
+                                trackerState.latitude, trackerState.longitude
+                            )
+                        )
+                    } else {
+                        newState
+                    }
+                }
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(isRefreshing = false, error = "Update failed: ${e.message}")
+                }
+            }
+        }
+    }
+
+    /**
+     * Toggles live tracking mode on the tracker and starts/stops
+     * periodic position refreshes accordingly.
+     */
+    fun toggleLiveTracking() {
+        val trackerId = selectedTrackerId ?: return
+        val newValue = !_uiState.value.liveTracking
+
+        viewModelScope.launch {
+            try {
+                val success = repository.setLiveTracking(trackerId, newValue)
+                if (success) {
+                    _uiState.update { it.copy(liveTracking = newValue) }
+                    if (newValue) {
+                        startLiveRefreshLoop()
+                    } else {
+                        refreshJob?.cancel()
+                        refreshJob = null
+                    }
+                } else {
+                    _uiState.update { it.copy(error = "Live tracking command not confirmed") }
+                }
+            } catch (e: Exception) {
+                _uiState.update { it.copy(error = "Live toggle failed: ${e.message}") }
+            }
+        }
+    }
+
+    /**
+     * While live tracking is on, poll the tracker position frequently.
+     * Live mode on Tractive hardware pushes updates every few seconds;
+     * we poll every 3 seconds to approximate real-time on the watch.
+     */
+    private fun startLiveRefreshLoop() {
+        refreshJob?.cancel()
+        refreshJob = viewModelScope.launch {
+            while (isActive) {
+                refreshPetPositionSuspend()
+                delay(3000L)
+            }
+        }
+    }
+
+    private suspend fun refreshPetPositionSuspend() {
+        val trackerId = selectedTrackerId ?: return
+        try {
+            val trackerState = repository.getTrackerState(trackerId)
+            _uiState.update { state ->
+                val myLat = state.myLatitude
+                val myLon = state.myLongitude
+                val petLat = trackerState.latitude
+                val petLon = trackerState.longitude
+                state.copy(
+                    petLatitude = petLat,
+                    petLongitude = petLon,
+                    accuracy = trackerState.accuracy,
+                    batteryLevel = trackerState.batteryLevel,
+                    lastUpdate = System.currentTimeMillis(),
+                    distanceMeters = if (myLat != null && myLon != null && petLat != null && petLon != null) {
+                        distanceMeters(myLat, myLon, petLat, petLon)
+                    } else state.distanceMeters,
+                    bearingToPet = if (myLat != null && myLon != null && petLat != null && petLon != null) {
+                        bearingDegrees(myLat, myLon, petLat, petLon)
+                    } else state.bearingToPet
+                )
+            }
+        } catch (e: Exception) {
+            // Keep last known state on transient errors during live polling
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        stopCompassUpdates()
+    }
+}
