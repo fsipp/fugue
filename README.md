@@ -1,5 +1,9 @@
 # Fugue
 
+<p align="center">
+  <img src="docs/icon_round.png" alt="Fugue app icon" width="144"/>
+</p>
+
 A Wear OS companion app for [Tractive](https://tractive.com) GPS pet trackers. Fugue turns your watch into a pointing compass: it shows the direction and distance to your animal relative to your exact position, updating in real time as you rotate your wrist.
 
 ## Features
