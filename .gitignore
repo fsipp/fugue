@@ -20,3 +20,7 @@ local.properties
 # Sensitive data (credentials are stored on-device via DataStore, never in files)
 *.keystore
 *.jks
+
+# Build outputs
+**/build/
+.kotlin/
