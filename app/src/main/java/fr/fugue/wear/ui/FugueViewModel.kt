@@ -5,6 +5,7 @@ import android.location.Location
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import fr.fugue.wear.data.AuthManager
+import fr.fugue.wear.data.FileConfig
 import fr.fugue.wear.data.TractiveRepository
 import fr.fugue.wear.data.models.Pet
 import fr.fugue.wear.data.models.TrackerState
@@ -42,7 +43,8 @@ data class CompassUiState(
     val liveTracking: Boolean = false,
     val isRefreshing: Boolean = false,
     val lastUpdate: Long = 0L,
-    val error: String? = null
+    val error: String? = null,
+    val configSource: String? = null
 )
 
 class FugueViewModel(application: Application) : AndroidViewModel(application) {
@@ -77,6 +79,12 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         viewModelScope.launch {
+            // A local fugue.properties file takes priority over everything else.
+            val fileConfig = FileConfig.load(getApplication())
+            if (fileConfig != null) {
+                loginWithFileConfig(fileConfig)
+                return@launch
+            }
             val creds = authManager.getCredentials()
             val pet = authManager.getSelectedPet()
             if (creds != null && pet != null) {
@@ -89,6 +97,35 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
             } else {
                 _screen.value = AppScreen.Login
             }
+        }
+    }
+
+    /**
+     * Signs in with credentials from a local fugue.properties file.
+     * If the file also names a tracker, go straight to the compass.
+     */
+    private suspend fun loginWithFileConfig(config: FileConfig) {
+        _screen.value = AppScreen.Loading
+        try {
+            repository.authenticate(config.email, config.password)
+            _uiState.update { it.copy(configSource = FileConfig.FILE_NAME) }
+            if (config.trackerId != null) {
+                val name = config.petName ?: "Pet"
+                authManager.saveSelectedPet(
+                    petId = config.petId ?: "",
+                    trackerId = config.trackerId,
+                    name = name
+                )
+                selectedTrackerId = config.trackerId
+                _uiState.update { it.copy(petName = name) }
+                _screen.value = AppScreen.Compass
+                startCompassUpdates()
+            } else {
+                loadPets()
+            }
+        } catch (e: Exception) {
+            _screen.value = AppScreen.Login
+            _loginError.value = "Config file login failed: ${e.message ?: "check fugue.properties"}"
         }
     }
 

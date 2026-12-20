@@ -21,6 +21,9 @@ local.properties
 *.keystore
 *.jks
 
+# Local testing config: contains real credentials, never commit it
+fugue.properties
+
 # Build outputs
 **/build/
 .kotlin/

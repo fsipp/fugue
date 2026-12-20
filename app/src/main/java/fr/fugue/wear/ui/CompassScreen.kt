@@ -41,6 +41,13 @@ fun CompassScreen(
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
+                if (state.configSource != null) {
+                    Text(
+                        text = "via ${state.configSource}",
+                        style = MaterialTheme.typography.bodyExtraSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
 
             // Compass dial

@@ -1,0 +1,16 @@
+# Fugue local configuration (testing only).
+#
+# 1. Copy this file to fugue.properties and fill in your details.
+# 2. Push it to the watch:  ./scripts/push-config.sh
+# 3. Relaunch Fugue: it signs in from the file (shown as "via fugue.properties").
+#
+# fugue.properties is git-ignored: never commit real credentials.
+
+email=you@example.com
+password=your-tractive-password
+
+# Optional: go straight to the compass for this tracker (skip pet selection).
+# Leave tracker_id empty to pick the animal on the watch instead.
+#tracker_id=abcdef123456
+#pet_name=Rex
+#pet_id=abcdef123456

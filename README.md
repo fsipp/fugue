@@ -56,6 +56,43 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 The Android SDK must provide platform `android-36` and build-tools `36.0.0`.
 
+## Local configuration file (testing)
+
+Instead of typing your Tractive credentials on the watch, you can drop a
+`fugue.properties` file on the device. **If the file exists, it is used at
+startup, ahead of the on-screen login and stored credentials.**
+
+```properties
+email=you@example.com
+password=your-tractive-password
+# optional: go straight to the compass, skipping pet selection
+#tracker_id=abcdef123456
+#pet_name=Rex
+```
+
+Push it with the provided script (debug builds only, uses `adb run-as` so it
+works on every Android version), then relaunch the app:
+
+```bash
+cp fugue.properties.example fugue.properties   # then edit in your credentials
+./scripts/push-config.sh                       # pushes and force-stops the app
+```
+
+When the compass is fed from the file, a discreet `via fugue.properties`
+caption appears under the animal's name. The paths searched are logged in
+Logcat under the `FugueFileConfig` tag.
+
+To go back to manual login:
+
+```bash
+adb shell run-as fr.fugue.wear rm files/fugue.properties
+```
+
+Note: signing in from the file also stores the credentials in the app's
+DataStore, so use **Sign out** (or clear the app's data) to fully remove them.
+The file holds your password in clear text inside the app's private storage:
+do not commit it (`fugue.properties` is git-ignored) and prefer a test account.
+
 ## Project structure
 
 ```
