@@ -83,6 +83,7 @@ data class TrackerState(
     val longitude: Double? = null,
     val accuracy: Double? = null,
     val batteryLevel: Int? = null,
+    val sensorUsed: String? = null,
     val liveTracking: Boolean? = null,
     val lastUpdate: Long = System.currentTimeMillis()
 )

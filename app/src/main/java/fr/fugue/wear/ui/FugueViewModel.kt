@@ -51,8 +51,11 @@ data class CompassUiState(
     val isRefreshing: Boolean = false,
     val lastUpdate: Long = 0L,
     val error: String? = null,
-    val configSource: String? = null
-)
+    val sensorUsed: String? = null
+) {
+    /** True when the tracker last reported its position over a known WiFi. */
+    val isOnWifi: Boolean get() = sensorUsed?.equals("KNOWN_WIFI", ignoreCase = true) == true
+}
 
 class FugueViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -127,7 +130,6 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
             )
             return
         }
-        _uiState.update { it.copy(configSource = config.sourceLabel) }
         val savedPet = authManager.getSelectedPet()
         when {
             config.trackerId != null ->
@@ -187,10 +189,15 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
         try {
             val petList = repository.getPets()
             _pets.value = petList
-            if (petList.isEmpty()) {
-                showErrorOrLogin("No pets with trackers found on this account")
-            } else {
-                _screen.value = AppScreen.PetSelection
+            when {
+                petList.isEmpty() ->
+                    showErrorOrLogin("No pets with trackers found on this account")
+                // A single tracker needs no selection: go straight to the compass.
+                petList.size == 1 -> {
+                    val pet = petList[0]
+                    startCompassWith(pet.trackerId, pet.name, pet.petId)
+                }
+                else -> _screen.value = AppScreen.PetSelection
             }
         } catch (e: Exception) {
             showErrorOrLogin("Failed to load pets: ${e.message}")
@@ -201,13 +208,7 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
 
     fun selectPet(pet: Pet) {
         viewModelScope.launch {
-            authManager.saveSelectedPet(pet.petId, pet.trackerId, pet.name)
-            selectedTrackerId = pet.trackerId
-            _uiState.update {
-                it.copy(petName = pet.name, error = null)
-            }
-            _screen.value = AppScreen.Compass
-            startCompassUpdates()
+            startCompassWith(pet.trackerId, pet.name, pet.petId)
         }
     }
 
@@ -303,6 +304,7 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
                         petLongitude = trackerState.longitude,
                         accuracy = trackerState.accuracy,
                         batteryLevel = trackerState.batteryLevel,
+                        sensorUsed = trackerState.sensorUsed,
                         isRefreshing = false,
                         lastUpdate = System.currentTimeMillis()
                     )
@@ -391,6 +393,7 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
                     petLongitude = petLon,
                     accuracy = trackerState.accuracy,
                     batteryLevel = trackerState.batteryLevel,
+                    sensorUsed = trackerState.sensorUsed,
                     lastUpdate = System.currentTimeMillis(),
                     distanceMeters = if (myLat != null && myLon != null && petLat != null && petLon != null) {
                         distanceMeters(myLat, myLon, petLat, petLon)

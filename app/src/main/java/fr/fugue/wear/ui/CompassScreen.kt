@@ -41,13 +41,6 @@ fun CompassScreen(
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
-                if (state.configSource != null) {
-                    Text(
-                        text = "via ${state.configSource}",
-                        style = MaterialTheme.typography.bodyExtraSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
             }
 
             // Compass dial
@@ -104,6 +97,20 @@ fun CompassScreen(
                     isRefreshing = state.isRefreshing,
                     onToggle = onToggleLive
                 )
+            }
+
+            // On WiFi the tracker reports infrequently: point to live mode
+            // as the way to get real-time GPS updates.
+            if (state.isOnWifi && !state.liveTracking) {
+                item {
+                    Text(
+                        text = "On WiFi — turn LIVE on for real-time GPS",
+                        style = MaterialTheme.typography.bodyExtraSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(0.85f)
+                    )
+                }
             }
 
             // Refresh + back buttons
@@ -173,6 +180,14 @@ private fun StatusRow(state: CompassUiState) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        positionSourceLabel(state.sensorUsed)?.let { source ->
+            Text(
+                text = source,
+                style = MaterialTheme.typography.bodySmall,
+                color = if (source == "WiFi") MaterialTheme.colorScheme.secondary
+                        else MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
         state.batteryLevel?.let { battery ->
             val batteryColor = when {
                 battery > 50 -> FugueGreen
@@ -247,4 +262,17 @@ private fun cardinalDirection(bearing: Float): String {
     val directions = arrayOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")
     val index = ((bearing + 22.5f) / 45f).toInt() % 8
     return directions[index]
+}
+
+/** Human-readable label for the tracker's position source (sensor_used). */
+private fun positionSourceLabel(sensorUsed: String?): String? {
+    if (sensorUsed.isNullOrBlank()) return null
+    return when (sensorUsed.uppercase()) {
+        "KNOWN_WIFI" -> "WiFi"
+        "GPS" -> "GPS"
+        "CELLULAR", "CELL" -> "Cellular"
+        "BLE" -> "Bluetooth"
+        else -> sensorUsed.lowercase().replace('_', ' ')
+            .replaceFirstChar { it.uppercase() }
+    }
 }

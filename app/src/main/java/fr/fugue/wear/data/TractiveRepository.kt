@@ -174,6 +174,7 @@ class TractiveRepository(private val authManager: AuthManager) {
             longitude = posReport?.longitude,
             accuracy = posReport?.posUncertainty,
             batteryLevel = hwReport?.batteryLevel,
+            sensorUsed = posReport?.sensorUsed,
             lastUpdate = System.currentTimeMillis()
         )
     }
