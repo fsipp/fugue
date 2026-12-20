@@ -8,11 +8,12 @@ plugins {
 android {
     namespace = "fr.fugue.wear"
     compileSdk = 36
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "fr.fugue.wear"
         minSdk = 30
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
     }
@@ -46,10 +47,8 @@ android {
 
 dependencies {
     // Wear OS
-    implementation("androidx.wear.compose:compose-material3:1.4.0")
-    implementation("androidx.wear.compose:compose-foundation:1.4.0")
-    implementation("androidx.wear.compose:compose-navigation:1.4.0")
-    implementation("androidx.wear:wear-tooling-preview:1.0.0")
+    implementation("androidx.wear.compose:compose-material3:1.6.2")
+    implementation("androidx.wear.compose:compose-foundation:1.6.2")
 
     // Compose
     val composeBom = platform("androidx.compose:compose-bom:2025.01.00")
@@ -83,7 +82,4 @@ dependencies {
 
     // DataStore for credentials
     implementation("androidx.datastore:datastore-preferences:1.1.2")
-
-    // Horologist for Wear OS utilities
-    implementation("com.google.android.horologist:horologist-compose-layout:0.7.9")
 }

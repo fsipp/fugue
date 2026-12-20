@@ -1,0 +1,452 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:2:1-44:12
+INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:2:1-44:12
+INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:2:1-44:12
+INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:2:1-44:12
+MERGED from [androidx.wear.compose:compose-material-core:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/3e4e07ca859de623ee4e8601e4772473/transformed/compose-material-core-1.6.2/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.wear.compose:compose-foundation:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/3b38098ce5940ff109ee4dac007b5caa/transformed/compose-foundation-1.6.2/AndroidManifest.xml:17:1-28:12
+MERGED from [androidx.wear.compose:compose-material3:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/2ba539a2ac6307e95107422def06b9ee/transformed/compose-material3-1.6.2/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /home/fabian/.gradle/caches/8.10.2/transforms/0eb366745762b2a5db286a32355ea617/transformed/material-icons-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/c9925c3c47cc8929450f31a75831b018/transformed/ui-tooling-data/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/b13fd49f641bba87a321cc594018cb51/transformed/ui-unit/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/94e951bcb0651ba2bfcba4ae15c08fa3/transformed/ui-graphics-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/9e94d98a3272f324532aa95d9699308d/transformed/ui-geometry/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/54eb551c0976f8bc118de0fb19483489/transformed/ui-tooling-preview/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.ui:ui-util-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/9ce1aaeecec2d171ab26071ab8fb9344/transformed/ui-util/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/76dcf16411dba22d04b60825e6e2c050/transformed/ui-text/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/3c4cfcd76242e6d201e735c344498517/transformed/ui-tooling/AndroidManifest.xml:17:1-28:12
+MERGED from [androidx.compose.material:material-android:1.7.6] /home/fabian/.gradle/caches/8.10.2/transforms/96909f95283dc719b8024d2295e55709/transformed/material-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/0e439e1ebed305b6d59f8ce62bef1b99/transformed/material-ripple/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/5610a018dc9f45305523ba6d2827a6e1/transformed/foundation-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/87c5810c39137c22659d5dbf249719c3/transformed/foundation-layout/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-core-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/d435dacd331a85fcefb47f0164ba788a/transformed/animation-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-graphics-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/a27626de92cdbbc182122212e4134d64/transformed/animation-graphics/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/cd3883dde2fdcf4762be6b51737dc5b7/transformed/animation/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-location:21.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/f41422320d21fbd65450a709861621db/transformed/play-services-location-21.3.0/AndroidManifest.xml:2:1-8:12
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /home/fabian/.gradle/caches/8.10.2/transforms/01a7df46bf393e2d8b32560afc577c8c/transformed/play-services-base-18.5.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/6ab45326571b29aa0db9592c15b29735/transformed/runtime-annotation/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/8abd6a61e250d75ea9fb2b8d6ded75d1/transformed/runtime-saveable/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.loader:loader:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/3e26a110275c61a97bc551d9fb1a1d0a/transformed/loader-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.graphics:graphics-shapes-android:1.0.1] /home/fabian/.gradle/caches/8.10.2/transforms/7c744bd137106645a2283fccefab24cc/transformed/graphics-shapes-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/c5f2935d9877450e03496284d03a8655/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/00529ea6e61f9c234f40be3e7b4949e4/transformed/core-ktx-1.15.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.autofill:autofill:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/c03c9005ed33e134a62daf5f5693f89c/transformed/autofill-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/05c3f02e689bc810bb5ca55f4628df15/transformed/viewpager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/a57dd1be911bf759eeedb1f89ea9ed5c/transformed/customview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.graphics:graphics-path:1.0.1] /home/fabian/.gradle/caches/8.10.2/transforms/043d431af6ab0affcddca0281861e90d/transformed/graphics-path-1.0.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/8a01a31cc916a0b350d01ce10085d8a7/transformed/lifecycle-viewmodel-2.9.0/AndroidManifest.xml:2:1-5:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/9ca916d126dc96f9d868d0f647f2040f/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bb7c8bf3500cdc1c500c2fc090ed687a/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/70c98d951c1ef53723d3d5aab545b248/transformed/lifecycle-runtime-compose-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/6b829acaf6b91ef142adaa640deab8fc/transformed/lifecycle-runtime-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/6d69312a4b584070eed9f0427bf78da6/transformed/lifecycle-livedata-core-ktx-2.9.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/20d17b908270844b7c9af1c4cfecd901/transformed/lifecycle-viewmodel-ktx-2.9.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bdaedc3c31ab392a96643f7fad09b122/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/d9b8badb8c37ab5acd18119a01412214/transformed/lifecycle-livedata-core-2.9.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/80ce6c962bd59f6218fda6a936e14e56/transformed/lifecycle-livedata-2.9.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/523566f507b2c6a442da88464d58bfdb/transformed/lifecycle-viewmodel-savedstate-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-android:1.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/4f66d6b431ca5522b881b9796004c73b/transformed/savedstate-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/f921a2a2d6a921e5880c554958b88edd/transformed/savedstate-ktx-1.3.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate-compose-android:1.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/aad1835fbcddc6360a5532722d9b8bcd/transformed/savedstate-compose-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/45d6771a5085ba891610da99ba68db25/transformed/runtime/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-core-android:1.1.2] /home/fabian/.gradle/caches/8.10.2/transforms/a74c0668adc7d0dbd709c78d02258dc3/transformed/datastore-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-android:1.1.2] /home/fabian/.gradle/caches/8.10.2/transforms/9680f98ebc28ab0ac27b3b770a44ab2c/transformed/datastore-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.2] /home/fabian/.gradle/caches/8.10.2/transforms/cb371975c55ced47a827d9d410a2e5de/transformed/datastore-preferences-release/AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /home/fabian/.gradle/caches/8.10.2/transforms/eeeda0a013389c4f8970f4316dce331d/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:2:1-5:12
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/f8d2aa70a6c2ff2c077a6e86e2ff7383/transformed/play-services-basement-18.4.0/AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.fragment:fragment:1.1.0] /home/fabian/.gradle/caches/8.10.2/transforms/1b5629c4c05c6fbf480e89df76c408d2/transformed/fragment-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity:1.10.0] /home/fabian/.gradle/caches/8.10.2/transforms/49fd17fe454858a02fd189b715626b83/transformed/activity-1.10.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/c3715758f0e0335560fba1f2ffe6f432/transformed/lifecycle-viewmodel-compose-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/56885835fbf712f27a9cdbb3bd9bc28f/transformed/ui-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.10.0] /home/fabian/.gradle/caches/8.10.2/transforms/0db3ee24515930ac7b950eadb195122b/transformed/activity-ktx-1.10.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-compose:1.10.0] /home/fabian/.gradle/caches/8.10.2/transforms/585e557e1302d597fa8656ae3984c6bc/transformed/activity-compose-1.10.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/fabian/.gradle/caches/8.10.2/transforms/b996df082247cc3d3d69e0afda93610a/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/b487d4df6ffac6ffc1af83c9a1838496/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/1f0c1cd785e9dc1fb03dded405b313de/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/c12259479dba2b7398812db843e51e06/transformed/startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] /home/fabian/.gradle/caches/8.10.2/transforms/0c27649e37b6cce93ca44a4ebb49f56e/transformed/tracing-1.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/fabian/.gradle/caches/8.10.2/transforms/aabece19538613eba786ee05d915db4a/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/406e8560e7bccb40f417e331af764e2b/transformed/core-viewtree-1.0.0/AndroidManifest.xml:2:1-7:12
+	package
+		INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:2:11-69
+uses-feature#android.hardware.type.watch
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:4:5-64
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:4:19-61
+uses-feature#android.hardware.sensor.compass
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:5:5-92
+	android:required
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:5:66-89
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:5:19-65
+uses-feature#android.hardware.location.gps
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:6:5-90
+	android:required
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:6:64-87
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:6:19-63
+uses-permission#android.permission.INTERNET
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:8:5-67
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:8:22-64
+uses-permission#android.permission.ACCESS_FINE_LOCATION
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:9:5-79
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:9:22-76
+uses-permission#android.permission.ACCESS_COARSE_LOCATION
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:10:5-81
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:10:22-78
+uses-permission#android.permission.WAKE_LOCK
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:11:5-68
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:11:22-65
+application
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:13:5-42:19
+INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:13:5-42:19
+MERGED from [androidx.wear.compose:compose-foundation:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/3b38098ce5940ff109ee4dac007b5caa/transformed/compose-foundation-1.6.2/AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.wear.compose:compose-foundation:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/3b38098ce5940ff109ee4dac007b5caa/transformed/compose-foundation-1.6.2/AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/3c4cfcd76242e6d201e735c344498517/transformed/ui-tooling/AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/3c4cfcd76242e6d201e735c344498517/transformed/ui-tooling/AndroidManifest.xml:22:5-26:19
+MERGED from [com.google.android.gms:play-services-location:21.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/f41422320d21fbd65450a709861621db/transformed/play-services-location-21.3.0/AndroidManifest.xml:6:5-20
+MERGED from [com.google.android.gms:play-services-location:21.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/f41422320d21fbd65450a709861621db/transformed/play-services-location-21.3.0/AndroidManifest.xml:6:5-20
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /home/fabian/.gradle/caches/8.10.2/transforms/01a7df46bf393e2d8b32560afc577c8c/transformed/play-services-base-18.5.0/AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /home/fabian/.gradle/caches/8.10.2/transforms/01a7df46bf393e2d8b32560afc577c8c/transformed/play-services-base-18.5.0/AndroidManifest.xml:4:5-6:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bdaedc3c31ab392a96643f7fad09b122/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bdaedc3c31ab392a96643f7fad09b122/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:23:5-33:19
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /home/fabian/.gradle/caches/8.10.2/transforms/eeeda0a013389c4f8970f4316dce331d/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /home/fabian/.gradle/caches/8.10.2/transforms/eeeda0a013389c4f8970f4316dce331d/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/f8d2aa70a6c2ff2c077a6e86e2ff7383/transformed/play-services-basement-18.4.0/AndroidManifest.xml:5:5-7:19
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/f8d2aa70a6c2ff2c077a6e86e2ff7383/transformed/play-services-basement-18.4.0/AndroidManifest.xml:5:5-7:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/b487d4df6ffac6ffc1af83c9a1838496/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/b487d4df6ffac6ffc1af83c9a1838496/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/c12259479dba2b7398812db843e51e06/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/c12259479dba2b7398812db843e51e06/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+	android:extractNativeLibs
+		INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:20:9-35
+	android:label
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:19:9-41
+	android:fullBackupContent
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:16:9-54
+	android:roundIcon
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:18:9-54
+	android:icon
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:17:9-43
+	android:allowBackup
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:15:9-35
+	android:theme
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:21:9-59
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:14:9-41
+uses-library#com.google.android.wearable
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:23:9-25:39
+	android:required
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:25:13-36
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:24:13-55
+activity#fr.fugue.wear.MainActivity
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:27:9-37:20
+	android:launchMode
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:31:13-44
+	android:exported
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:29:13-36
+	android:theme
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:32:13-63
+	android:taskAffinity
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:30:13-36
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:28:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:33:13-36:29
+action#android.intent.action.MAIN
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:34:17-69
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:34:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:35:17-77
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:35:27-74
+meta-data#com.google.android.wearable.standalone
+ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:39:9-41:36
+	android:value
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:41:13-33
+	android:name
+		ADDED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml:40:13-66
+uses-sdk
+INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml
+INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml
+MERGED from [androidx.wear.compose:compose-material-core:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/3e4e07ca859de623ee4e8601e4772473/transformed/compose-material-core-1.6.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.wear.compose:compose-material-core:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/3e4e07ca859de623ee4e8601e4772473/transformed/compose-material-core-1.6.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.wear.compose:compose-foundation:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/3b38098ce5940ff109ee4dac007b5caa/transformed/compose-foundation-1.6.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.wear.compose:compose-foundation:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/3b38098ce5940ff109ee4dac007b5caa/transformed/compose-foundation-1.6.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.wear.compose:compose-material3:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/2ba539a2ac6307e95107422def06b9ee/transformed/compose-material3-1.6.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.wear.compose:compose-material3:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/2ba539a2ac6307e95107422def06b9ee/transformed/compose-material3-1.6.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /home/fabian/.gradle/caches/8.10.2/transforms/0eb366745762b2a5db286a32355ea617/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /home/fabian/.gradle/caches/8.10.2/transforms/0eb366745762b2a5db286a32355ea617/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/c9925c3c47cc8929450f31a75831b018/transformed/ui-tooling-data/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/c9925c3c47cc8929450f31a75831b018/transformed/ui-tooling-data/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/b13fd49f641bba87a321cc594018cb51/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/b13fd49f641bba87a321cc594018cb51/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/94e951bcb0651ba2bfcba4ae15c08fa3/transformed/ui-graphics-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/94e951bcb0651ba2bfcba4ae15c08fa3/transformed/ui-graphics-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/9e94d98a3272f324532aa95d9699308d/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/9e94d98a3272f324532aa95d9699308d/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/54eb551c0976f8bc118de0fb19483489/transformed/ui-tooling-preview/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/54eb551c0976f8bc118de0fb19483489/transformed/ui-tooling-preview/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/9ce1aaeecec2d171ab26071ab8fb9344/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/9ce1aaeecec2d171ab26071ab8fb9344/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/76dcf16411dba22d04b60825e6e2c050/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/76dcf16411dba22d04b60825e6e2c050/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/3c4cfcd76242e6d201e735c344498517/transformed/ui-tooling/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/3c4cfcd76242e6d201e735c344498517/transformed/ui-tooling/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material:material-android:1.7.6] /home/fabian/.gradle/caches/8.10.2/transforms/96909f95283dc719b8024d2295e55709/transformed/material-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-android:1.7.6] /home/fabian/.gradle/caches/8.10.2/transforms/96909f95283dc719b8024d2295e55709/transformed/material-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/0e439e1ebed305b6d59f8ce62bef1b99/transformed/material-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/0e439e1ebed305b6d59f8ce62bef1b99/transformed/material-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/5610a018dc9f45305523ba6d2827a6e1/transformed/foundation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/5610a018dc9f45305523ba6d2827a6e1/transformed/foundation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/87c5810c39137c22659d5dbf249719c3/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/87c5810c39137c22659d5dbf249719c3/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/d435dacd331a85fcefb47f0164ba788a/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/d435dacd331a85fcefb47f0164ba788a/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-graphics-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/a27626de92cdbbc182122212e4134d64/transformed/animation-graphics/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-graphics-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/a27626de92cdbbc182122212e4134d64/transformed/animation-graphics/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/cd3883dde2fdcf4762be6b51737dc5b7/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/cd3883dde2fdcf4762be6b51737dc5b7/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-location:21.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/f41422320d21fbd65450a709861621db/transformed/play-services-location-21.3.0/AndroidManifest.xml:4:5-44
+MERGED from [com.google.android.gms:play-services-location:21.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/f41422320d21fbd65450a709861621db/transformed/play-services-location-21.3.0/AndroidManifest.xml:4:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /home/fabian/.gradle/caches/8.10.2/transforms/01a7df46bf393e2d8b32560afc577c8c/transformed/play-services-base-18.5.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /home/fabian/.gradle/caches/8.10.2/transforms/01a7df46bf393e2d8b32560afc577c8c/transformed/play-services-base-18.5.0/AndroidManifest.xml:3:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/6ab45326571b29aa0db9592c15b29735/transformed/runtime-annotation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/6ab45326571b29aa0db9592c15b29735/transformed/runtime-annotation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/8abd6a61e250d75ea9fb2b8d6ded75d1/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/8abd6a61e250d75ea9fb2b8d6ded75d1/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [androidx.loader:loader:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/3e26a110275c61a97bc551d9fb1a1d0a/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/3e26a110275c61a97bc551d9fb1a1d0a/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.graphics:graphics-shapes-android:1.0.1] /home/fabian/.gradle/caches/8.10.2/transforms/7c744bd137106645a2283fccefab24cc/transformed/graphics-shapes-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-shapes-android:1.0.1] /home/fabian/.gradle/caches/8.10.2/transforms/7c744bd137106645a2283fccefab24cc/transformed/graphics-shapes-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/c5f2935d9877450e03496284d03a8655/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/c5f2935d9877450e03496284d03a8655/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/00529ea6e61f9c234f40be3e7b4949e4/transformed/core-ktx-1.15.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/00529ea6e61f9c234f40be3e7b4949e4/transformed/core-ktx-1.15.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.autofill:autofill:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/c03c9005ed33e134a62daf5f5693f89c/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/c03c9005ed33e134a62daf5f5693f89c/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/05c3f02e689bc810bb5ca55f4628df15/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/05c3f02e689bc810bb5ca55f4628df15/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/a57dd1be911bf759eeedb1f89ea9ed5c/transformed/customview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/a57dd1be911bf759eeedb1f89ea9ed5c/transformed/customview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] /home/fabian/.gradle/caches/8.10.2/transforms/043d431af6ab0affcddca0281861e90d/transformed/graphics-path-1.0.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] /home/fabian/.gradle/caches/8.10.2/transforms/043d431af6ab0affcddca0281861e90d/transformed/graphics-path-1.0.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/8a01a31cc916a0b350d01ce10085d8a7/transformed/lifecycle-viewmodel-2.9.0/AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/8a01a31cc916a0b350d01ce10085d8a7/transformed/lifecycle-viewmodel-2.9.0/AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/9ca916d126dc96f9d868d0f647f2040f/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/9ca916d126dc96f9d868d0f647f2040f/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bb7c8bf3500cdc1c500c2fc090ed687a/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bb7c8bf3500cdc1c500c2fc090ed687a/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/70c98d951c1ef53723d3d5aab545b248/transformed/lifecycle-runtime-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/70c98d951c1ef53723d3d5aab545b248/transformed/lifecycle-runtime-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/6b829acaf6b91ef142adaa640deab8fc/transformed/lifecycle-runtime-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/6b829acaf6b91ef142adaa640deab8fc/transformed/lifecycle-runtime-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/6d69312a4b584070eed9f0427bf78da6/transformed/lifecycle-livedata-core-ktx-2.9.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/6d69312a4b584070eed9f0427bf78da6/transformed/lifecycle-livedata-core-ktx-2.9.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/20d17b908270844b7c9af1c4cfecd901/transformed/lifecycle-viewmodel-ktx-2.9.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/20d17b908270844b7c9af1c4cfecd901/transformed/lifecycle-viewmodel-ktx-2.9.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bdaedc3c31ab392a96643f7fad09b122/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bdaedc3c31ab392a96643f7fad09b122/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/d9b8badb8c37ab5acd18119a01412214/transformed/lifecycle-livedata-core-2.9.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/d9b8badb8c37ab5acd18119a01412214/transformed/lifecycle-livedata-core-2.9.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/80ce6c962bd59f6218fda6a936e14e56/transformed/lifecycle-livedata-2.9.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/80ce6c962bd59f6218fda6a936e14e56/transformed/lifecycle-livedata-2.9.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/523566f507b2c6a442da88464d58bfdb/transformed/lifecycle-viewmodel-savedstate-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/523566f507b2c6a442da88464d58bfdb/transformed/lifecycle-viewmodel-savedstate-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/4f66d6b431ca5522b881b9796004c73b/transformed/savedstate-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/4f66d6b431ca5522b881b9796004c73b/transformed/savedstate-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/f921a2a2d6a921e5880c554958b88edd/transformed/savedstate-ktx-1.3.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/f921a2a2d6a921e5880c554958b88edd/transformed/savedstate-ktx-1.3.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-compose-android:1.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/aad1835fbcddc6360a5532722d9b8bcd/transformed/savedstate-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-compose-android:1.3.0] /home/fabian/.gradle/caches/8.10.2/transforms/aad1835fbcddc6360a5532722d9b8bcd/transformed/savedstate-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/45d6771a5085ba891610da99ba68db25/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/45d6771a5085ba891610da99ba68db25/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.1.2] /home/fabian/.gradle/caches/8.10.2/transforms/a74c0668adc7d0dbd709c78d02258dc3/transformed/datastore-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.1.2] /home/fabian/.gradle/caches/8.10.2/transforms/a74c0668adc7d0dbd709c78d02258dc3/transformed/datastore-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-android:1.1.2] /home/fabian/.gradle/caches/8.10.2/transforms/9680f98ebc28ab0ac27b3b770a44ab2c/transformed/datastore-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-android:1.1.2] /home/fabian/.gradle/caches/8.10.2/transforms/9680f98ebc28ab0ac27b3b770a44ab2c/transformed/datastore-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.2] /home/fabian/.gradle/caches/8.10.2/transforms/cb371975c55ced47a827d9d410a2e5de/transformed/datastore-preferences-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.2] /home/fabian/.gradle/caches/8.10.2/transforms/cb371975c55ced47a827d9d410a2e5de/transformed/datastore-preferences-release/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /home/fabian/.gradle/caches/8.10.2/transforms/eeeda0a013389c4f8970f4316dce331d/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /home/fabian/.gradle/caches/8.10.2/transforms/eeeda0a013389c4f8970f4316dce331d/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/f8d2aa70a6c2ff2c077a6e86e2ff7383/transformed/play-services-basement-18.4.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/f8d2aa70a6c2ff2c077a6e86e2ff7383/transformed/play-services-basement-18.4.0/AndroidManifest.xml:3:5-44
+MERGED from [androidx.fragment:fragment:1.1.0] /home/fabian/.gradle/caches/8.10.2/transforms/1b5629c4c05c6fbf480e89df76c408d2/transformed/fragment-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.1.0] /home/fabian/.gradle/caches/8.10.2/transforms/1b5629c4c05c6fbf480e89df76c408d2/transformed/fragment-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.10.0] /home/fabian/.gradle/caches/8.10.2/transforms/49fd17fe454858a02fd189b715626b83/transformed/activity-1.10.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.10.0] /home/fabian/.gradle/caches/8.10.2/transforms/49fd17fe454858a02fd189b715626b83/transformed/activity-1.10.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/c3715758f0e0335560fba1f2ffe6f432/transformed/lifecycle-viewmodel-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/c3715758f0e0335560fba1f2ffe6f432/transformed/lifecycle-viewmodel-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/56885835fbf712f27a9cdbb3bd9bc28f/transformed/ui-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/56885835fbf712f27a9cdbb3bd9bc28f/transformed/ui-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.10.0] /home/fabian/.gradle/caches/8.10.2/transforms/0db3ee24515930ac7b950eadb195122b/transformed/activity-ktx-1.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.10.0] /home/fabian/.gradle/caches/8.10.2/transforms/0db3ee24515930ac7b950eadb195122b/transformed/activity-ktx-1.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.10.0] /home/fabian/.gradle/caches/8.10.2/transforms/585e557e1302d597fa8656ae3984c6bc/transformed/activity-compose-1.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.10.0] /home/fabian/.gradle/caches/8.10.2/transforms/585e557e1302d597fa8656ae3984c6bc/transformed/activity-compose-1.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/fabian/.gradle/caches/8.10.2/transforms/b996df082247cc3d3d69e0afda93610a/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/fabian/.gradle/caches/8.10.2/transforms/b996df082247cc3d3d69e0afda93610a/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/b487d4df6ffac6ffc1af83c9a1838496/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/b487d4df6ffac6ffc1af83c9a1838496/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/1f0c1cd785e9dc1fb03dded405b313de/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/1f0c1cd785e9dc1fb03dded405b313de/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/c12259479dba2b7398812db843e51e06/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/c12259479dba2b7398812db843e51e06/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] /home/fabian/.gradle/caches/8.10.2/transforms/0c27649e37b6cce93ca44a4ebb49f56e/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] /home/fabian/.gradle/caches/8.10.2/transforms/0c27649e37b6cce93ca44a4ebb49f56e/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/fabian/.gradle/caches/8.10.2/transforms/aabece19538613eba786ee05d915db4a/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/fabian/.gradle/caches/8.10.2/transforms/aabece19538613eba786ee05d915db4a/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/406e8560e7bccb40f417e331af764e2b/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/fabian/.gradle/caches/8.10.2/transforms/406e8560e7bccb40f417e331af764e2b/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+	android:targetSdkVersion
+		INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /home/fabian/StudioProjects/fugue/app/src/main/AndroidManifest.xml
+uses-library#wear-sdk
+ADDED from [androidx.wear.compose:compose-foundation:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/3b38098ce5940ff109ee4dac007b5caa/transformed/compose-foundation-1.6.2/AndroidManifest.xml:23:9-25:40
+	android:required
+		ADDED from [androidx.wear.compose:compose-foundation:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/3b38098ce5940ff109ee4dac007b5caa/transformed/compose-foundation-1.6.2/AndroidManifest.xml:25:13-37
+	android:name
+		ADDED from [androidx.wear.compose:compose-foundation:1.6.2] /home/fabian/.gradle/caches/8.10.2/transforms/3b38098ce5940ff109ee4dac007b5caa/transformed/compose-foundation-1.6.2/AndroidManifest.xml:24:13-36
+activity#androidx.compose.ui.tooling.PreviewActivity
+ADDED from [androidx.compose.ui:ui-tooling-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/3c4cfcd76242e6d201e735c344498517/transformed/ui-tooling/AndroidManifest.xml:23:9-25:39
+	android:exported
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/3c4cfcd76242e6d201e735c344498517/transformed/ui-tooling/AndroidManifest.xml:25:13-36
+	android:name
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/3c4cfcd76242e6d201e735c344498517/transformed/ui-tooling/AndroidManifest.xml:24:13-71
+activity#com.google.android.gms.common.api.GoogleApiActivity
+ADDED from [com.google.android.gms:play-services-base:18.5.0] /home/fabian/.gradle/caches/8.10.2/transforms/01a7df46bf393e2d8b32560afc577c8c/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+	android:exported
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /home/fabian/.gradle/caches/8.10.2/transforms/01a7df46bf393e2d8b32560afc577c8c/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+	android:theme
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /home/fabian/.gradle/caches/8.10.2/transforms/01a7df46bf393e2d8b32560afc577c8c/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+	android:name
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /home/fabian/.gradle/caches/8.10.2/transforms/01a7df46bf393e2d8b32560afc577c8c/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bdaedc3c31ab392a96643f7fad09b122/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bdaedc3c31ab392a96643f7fad09b122/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/c12259479dba2b7398812db843e51e06/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/fabian/.gradle/caches/8.10.2/transforms/c12259479dba2b7398812db843e51e06/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/b6fa1c2b880cba2e2ac0ecec6f3ebe06/transformed/emoji2-1.4.0/AndroidManifest.xml:30:17-75
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
+permission#fr.fugue.wear.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
+uses-permission#fr.fugue.wear.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.15.0] /home/fabian/.gradle/caches/8.10.2/transforms/d735b7261959a299b6151e9614c4d2d1/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bdaedc3c31ab392a96643f7fad09b122/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bdaedc3c31ab392a96643f7fad09b122/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.9.0] /home/fabian/.gradle/caches/8.10.2/transforms/bdaedc3c31ab392a96643f7fad09b122/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:30:17-78
+meta-data#com.google.android.gms.version
+ADDED from [com.google.android.gms:play-services-basement:18.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/f8d2aa70a6c2ff2c077a6e86e2ff7383/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+	android:value
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/f8d2aa70a6c2ff2c077a6e86e2ff7383/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+	android:name
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/f8d2aa70a6c2ff2c077a6e86e2ff7383/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/fabian/.gradle/caches/8.10.2/transforms/442be0b20d0f7654e4e629f53aaca8b8/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92

@@ -206,7 +206,7 @@ private fun LiveTrackingButton(
     Button(
         onClick = onToggle,
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (isLive) FugueGreen else MaterialTheme.colorScheme.surfaceVariant,
+            containerColor = if (isLive) FugueGreen else MaterialTheme.colorScheme.surfaceContainerHigh,
             contentColor = if (isLive) androidx.compose.ui.graphics.Color.Black
                             else MaterialTheme.colorScheme.onSurface
         ),
@@ -229,9 +229,7 @@ private fun LiveTrackingButton(
             )
             if (isRefreshing && isLive) {
                 CircularProgressIndicator(
-                    modifier = Modifier.size(12.dp),
-                    strokeWidth = 1.5.dp,
-                    color = androidx.compose.ui.graphics.Color.Black
+                    modifier = Modifier.size(12.dp)
                 )
             }
         }

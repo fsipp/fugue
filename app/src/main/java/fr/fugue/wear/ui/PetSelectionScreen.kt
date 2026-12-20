@@ -41,7 +41,7 @@ fun PetSelectionScreen(
                         .fillMaxWidth(0.85f)
                         .padding(vertical = 2.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                     )
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -61,10 +61,7 @@ fun PetSelectionScreen(
             item {
                 Spacer(modifier = Modifier.height(8.dp))
                 CompactButton(
-                    onClick = onLogout,
-                    colors = ButtonDefaults.compactButtonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
+                    onClick = onLogout
                 ) {
                     Text("Sign out", style = MaterialTheme.typography.labelSmall)
                 }

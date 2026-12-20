@@ -1,16 +1,62 @@
 package fr.fugue.wear.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.material3.*
+
+/**
+ * Wear Material3 has no TextField; this wraps BasicTextField with a
+ * labeled, rounded container matching the Fugue theme.
+ */
+@Composable
+fun FugueTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default
+) {
+    Column(modifier = modifier) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            singleLine = true,
+            textStyle = MaterialTheme.typography.bodyMedium.copy(
+                color = MaterialTheme.colorScheme.onSurface
+            ),
+            visualTransformation = visualTransformation,
+            keyboardOptions = keyboardOptions,
+            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    MaterialTheme.colorScheme.surfaceContainerHigh,
+                    RoundedCornerShape(10.dp)
+                )
+                .padding(horizontal = 12.dp, vertical = 10.dp)
+        )
+    }
+}
 
 @Composable
 fun LoginScreen(
@@ -47,24 +93,22 @@ fun LoginScreen(
             }
             item {
                 Spacer(modifier = Modifier.height(8.dp))
-                TextField(
+                FugueTextField(
                     value = email,
                     onValueChange = { email = it },
-                    label = { Text("Email", style = MaterialTheme.typography.labelSmall) },
+                    label = "Email",
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                    singleLine = true,
                     modifier = Modifier.fillMaxWidth(0.85f)
                 )
             }
             item {
-                Spacer(modifier = Modifier.height(4.dp))
-                TextField(
+                Spacer(modifier = Modifier.height(6.dp))
+                FugueTextField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text("Password", style = MaterialTheme.typography.labelSmall) },
+                    label = "Password",
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    singleLine = true,
                     modifier = Modifier.fillMaxWidth(0.85f)
                 )
             }
@@ -88,8 +132,7 @@ fun LoginScreen(
                 ) {
                     if (isLoggingIn) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(16.dp),
-                            strokeWidth = 2.dp
+                            modifier = Modifier.size(16.dp)
                         )
                     } else {
                         Text("Sign in")
