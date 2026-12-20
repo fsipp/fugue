@@ -29,6 +29,25 @@ class LocationHelper(private val context: Context) {
     }
 
     /**
+     * Returns the last known location immediately, without waiting for a
+     * fresh GPS fix. Indoors a fresh fix can take a long time or never
+     * come, while the fused provider usually has a recent position already.
+     */
+    suspend fun getLastKnownLocation(): Location? = suspendCancellableCoroutine { continuation ->
+        if (!hasLocationPermission()) {
+            continuation.resume(null)
+            return@suspendCancellableCoroutine
+        }
+        try {
+            fusedLocationClient.lastLocation
+                .addOnSuccessListener { continuation.resume(it) }
+                .addOnFailureListener { continuation.resume(null) }
+        } catch (e: SecurityException) {
+            continuation.resume(null)
+        }
+    }
+
+    /**
      * Gets the last known location or requests a fresh one.
      */
     suspend fun getCurrentLocation(): Location? = suspendCancellableCoroutine { continuation ->

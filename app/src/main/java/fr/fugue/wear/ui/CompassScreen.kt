@@ -55,8 +55,12 @@ fun CompassScreen(
 
             // Distance readout
             item {
-                val distanceText = state.distanceMeters?.let { formatDistance(it) }
-                    ?: if (state.petLatitude == null) "Locating..." else "--"
+                val distanceText = when {
+                    state.distanceMeters != null -> formatDistance(state.distanceMeters!!)
+                    state.petLatitude == null -> "Waiting for tracker…"
+                    state.myLatitude == null -> "Waiting for watch GPS…"
+                    else -> "--"
+                }
                 Text(
                     text = distanceText,
                     style = MaterialTheme.typography.displaySmall,
@@ -135,8 +139,13 @@ fun CompassScreen(
 private fun DirectionLabel(state: CompassUiState) {
     val bearing = state.bearingToPet
     if (bearing == null) {
+        val message = when {
+            state.petLatitude == null -> "Waiting for tracker position"
+            state.myLatitude == null -> "Waiting for watch GPS"
+            else -> "Waiting for position"
+        }
         Text(
-            text = "Waiting for position",
+            text = message,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

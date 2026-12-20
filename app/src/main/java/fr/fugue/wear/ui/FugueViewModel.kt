@@ -241,6 +241,9 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
         // Watch GPS location
         locationJob?.cancel()
         locationJob = viewModelScope.launch {
+            // Last known position first: gives a usable distance right away,
+            // even indoors where a fresh GPS fix can take a long time.
+            locationHelper.getLastKnownLocation()?.let { updateRelativePosition(it) }
             try {
                 locationHelper.locationUpdates(5000L).collect { location ->
                     updateRelativePosition(location)
