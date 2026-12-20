@@ -24,6 +24,7 @@ fun CompassScreen(
     onToggleLive: () -> Unit,
     onRefresh: () -> Unit,
     onBack: () -> Unit,
+    onRequestLocationPermission: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val listState = rememberScalingLazyListState()
@@ -41,6 +42,29 @@ fun CompassScreen(
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
+            }
+
+            // Without the location permission no watch position is available,
+            // so no distance or pet arrow can be computed. Say so explicitly
+            // instead of waiting silently.
+            if (!state.locationPermissionGranted) {
+                item {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.fillMaxWidth(0.85f)
+                    ) {
+                        Text(
+                            text = "Location permission is required for distance and direction.",
+                            style = MaterialTheme.typography.bodyExtraSmall,
+                            color = MaterialTheme.colorScheme.error,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        CompactButton(onClick = onRequestLocationPermission) {
+                            Text("Enable location", style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                }
             }
 
             // Compass dial

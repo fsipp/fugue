@@ -51,7 +51,8 @@ data class CompassUiState(
     val isRefreshing: Boolean = false,
     val lastUpdate: Long = 0L,
     val error: String? = null,
-    val sensorUsed: String? = null
+    val sensorUsed: String? = null,
+    val locationPermissionGranted: Boolean = true
 ) {
     /** True when the tracker last reported its position over a known WiFi. */
     val isOnWifi: Boolean get() = sensorUsed?.equals("KNOWN_WIFI", ignoreCase = true) == true
@@ -70,7 +71,9 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
     private val _pets = MutableStateFlow<List<Pet>>(emptyList())
     val pets: StateFlow<List<Pet>> = _pets.asStateFlow()
 
-    private val _uiState = MutableStateFlow(CompassUiState())
+    private val _uiState = MutableStateFlow(
+        CompassUiState(locationPermissionGranted = locationHelper.hasLocationPermission())
+    )
     val uiState: StateFlow<CompassUiState> = _uiState.asStateFlow()
 
     private val _loginError = MutableStateFlow<String?>(null)
@@ -87,6 +90,19 @@ class FugueViewModel(application: Application) : AndroidViewModel(application) {
 
     val hasCompassSensor: Boolean get() = compassSensor.isAvailable
     val hasLocationPermission: Boolean get() = locationHelper.hasLocationPermission()
+
+    /**
+     * Called after the system permission dialog closes. Without the location
+     * permission no watch position is available, so no distance or pet arrow
+     * can be computed; restart location updates once it is granted.
+     */
+    fun onLocationPermissionResult() {
+        val granted = locationHelper.hasLocationPermission()
+        _uiState.update { it.copy(locationPermissionGranted = granted) }
+        if (granted && _screen.value == AppScreen.Compass) {
+            startCompassUpdates()
+        }
+    }
 
     init {
         viewModelScope.launch {

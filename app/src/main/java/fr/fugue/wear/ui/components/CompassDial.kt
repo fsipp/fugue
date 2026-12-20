@@ -203,16 +203,25 @@ private fun DrawScope.drawPetMarker(center: Offset, radius: Float) {
 }
 
 private fun DrawScope.drawWatchIndicator(center: Offset, radius: Float) {
-    // Small fixed triangle at the top showing the watch's heading direction
+    // Small fixed chevron at the top: where the watch itself points.
+    // Deliberately thin and muted so it is not mistaken for the pet arrow
+    // (which is large, amber, and only drawn once both positions are known).
     val tipY = center.y - radius * 0.99f
-    val baseY = center.y - radius * 0.90f
-    val halfWidth = radius * 0.045f
+    val baseY = center.y - radius * 0.93f
+    val halfWidth = radius * 0.035f
 
-    val path = androidx.compose.ui.graphics.Path().apply {
-        moveTo(center.x, tipY)
-        lineTo(center.x - halfWidth, baseY)
-        lineTo(center.x + halfWidth, baseY)
-        close()
-    }
-    drawPath(path, FugueOnSurface)
+    drawLine(
+        color = FugueOnSurfaceVariant,
+        start = Offset(center.x - halfWidth, baseY),
+        end = Offset(center.x, tipY),
+        strokeWidth = 2f,
+        cap = StrokeCap.Round
+    )
+    drawLine(
+        color = FugueOnSurfaceVariant,
+        start = Offset(center.x, tipY),
+        end = Offset(center.x + halfWidth, baseY),
+        strokeWidth = 2f,
+        cap = StrokeCap.Round
+    )
 }

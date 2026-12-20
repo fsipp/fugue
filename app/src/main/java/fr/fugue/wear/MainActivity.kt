@@ -16,9 +16,17 @@ class MainActivity : ComponentActivity() {
 
     private val locationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
-    ) { _ ->
-        // Permission result handled implicitly; the ViewModel checks on demand.
-        viewModel.refreshPetPosition()
+    ) {
+        viewModel.onLocationPermissionResult()
+    }
+
+    private fun requestLocationPermission() {
+        locationPermissionLauncher.launch(
+            arrayOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            )
+        )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,15 +35,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             LaunchedEffect(Unit) {
                 if (!viewModel.hasLocationPermission) {
-                    locationPermissionLauncher.launch(
-                        arrayOf(
-                            Manifest.permission.ACCESS_FINE_LOCATION,
-                            Manifest.permission.ACCESS_COARSE_LOCATION
-                        )
-                    )
+                    requestLocationPermission()
                 }
             }
-            FugueApp(viewModel)
+            FugueApp(
+                viewModel = viewModel,
+                onRequestLocationPermission = ::requestLocationPermission
+            )
         }
     }
 }

@@ -13,7 +13,10 @@ import androidx.wear.compose.material3.Text
 import fr.fugue.wear.ui.theme.FugueTheme
 
 @Composable
-fun FugueApp(viewModel: FugueViewModel) {
+fun FugueApp(
+    viewModel: FugueViewModel,
+    onRequestLocationPermission: () -> Unit = {}
+) {
     FugueTheme {
         val screen by viewModel.screen.collectAsState()
         val pets by viewModel.pets.collectAsState()
@@ -45,7 +48,8 @@ fun FugueApp(viewModel: FugueViewModel) {
                         state = uiState,
                         onToggleLive = viewModel::toggleLiveTracking,
                         onRefresh = viewModel::refreshPetPosition,
-                        onBack = viewModel::backToPetSelection
+                        onBack = viewModel::backToPetSelection,
+                        onRequestLocationPermission = onRequestLocationPermission
                     )
                 }
                 is AppScreen.ConfigError -> {
